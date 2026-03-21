@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import { branches, menuItems, promoSlides, testimonials, whyChooseUs } from "@/data/mock-data";
@@ -38,13 +38,13 @@ export function HomePage() {
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
-              href="/menu"
+              to="/menu"
               className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5"
             >
               Order From {selectedBranch.area}
             </Link>
             <Link
-              href="/branches"
+              to="/branches"
               className="rounded-full border border-stone-200 px-6 py-3 text-sm font-semibold text-ink transition hover:bg-stone-100"
             >
               Explore Branches
@@ -118,7 +118,7 @@ export function HomePage() {
           <h2 className="mt-4 max-w-xl font-serif text-4xl md:text-5xl">{currentSlide.title}</h2>
           <p className="mt-4 max-w-lg leading-7 text-stone-300">{currentSlide.description}</p>
           <Link
-            href={currentSlide.ctaHref}
+            to={currentSlide.ctaHref}
             className="mt-8 inline-flex rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:-translate-y-0.5"
           >
             {currentSlide.ctaLabel}
@@ -242,10 +242,10 @@ export function HomePage() {
           </p>
         </div>
         <div className="mt-6 flex flex-wrap gap-3 md:mt-0">
-          <Link href="/signup" className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:-translate-y-0.5">
+          <Link to="/signup" className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:-translate-y-0.5">
             Create Account
           </Link>
-          <Link href="/menu" className="rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+          <Link to="/menu" className="rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
             Start Ordering
           </Link>
         </div>

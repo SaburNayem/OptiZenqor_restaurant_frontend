@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 export function EmptyState({
   title,
@@ -17,7 +17,7 @@ export function EmptyState({
       <p className="mx-auto mt-3 max-w-md text-stone-600">{description}</p>
       {actionLabel && actionHref ? (
         <Link
-          href={actionHref}
+          to={actionHref}
           className="mt-6 inline-flex rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5"
         >
           {actionLabel}

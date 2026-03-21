@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { Link, useSearchParams } from "react-router-dom";
 
 import { PageHero } from "@/components/shared/page-hero";
 
 export function OrderSuccessPage() {
-  const params = useSearchParams();
+  const [params] = useSearchParams();
   const orderNumber = params.get("orderNumber") ?? "OPT-00000";
 
   return (
@@ -26,10 +25,10 @@ export function OrderSuccessPage() {
           You can continue browsing the menu or jump straight into live order tracking.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/menu" className="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5">
+          <Link to="/menu" className="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5">
             Continue shopping
           </Link>
-          <Link href="/track-order" className="rounded-full border border-stone-200 px-5 py-3 text-sm font-semibold text-ink transition hover:bg-stone-50">
+          <Link to="/track-order" className="rounded-full border border-stone-200 px-5 py-3 text-sm font-semibold text-ink transition hover:bg-stone-50">
             Track order
           </Link>
         </div>

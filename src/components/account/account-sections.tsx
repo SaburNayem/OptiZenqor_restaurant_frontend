@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 import { useAppState } from "@/hooks/use-app-state";
 import { formatCurrency } from "@/lib/utils";
@@ -95,7 +95,7 @@ export function OrdersSection() {
                 >
                   Reorder
                 </button>
-                <Link href="/track-order" className="rounded-full border border-stone-200 px-4 py-2 text-sm font-semibold text-ink">
+                <Link to="/track-order" className="rounded-full border border-stone-200 px-4 py-2 text-sm font-semibold text-ink">
                   Track
                 </Link>
               </div>

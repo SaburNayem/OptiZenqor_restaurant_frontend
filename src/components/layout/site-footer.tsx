@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 export function SiteFooter() {
   return (
@@ -13,26 +13,26 @@ export function SiteFooter() {
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brass">Explore</p>
           <div className="mt-4 space-y-3 text-sm text-stone-300">
-            <Link href="/menu" className="block hover:text-white">Menu</Link>
-            <Link href="/branches" className="block hover:text-white">Branches</Link>
-            <Link href="/offers" className="block hover:text-white">Offers</Link>
-            <Link href="/track-order" className="block hover:text-white">Track Order</Link>
+            <Link to="/menu" className="block hover:text-white">Menu</Link>
+            <Link to="/branches" className="block hover:text-white">Branches</Link>
+            <Link to="/offers" className="block hover:text-white">Offers</Link>
+            <Link to="/track-order" className="block hover:text-white">Track Order</Link>
           </div>
         </div>
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brass">Account</p>
           <div className="mt-4 space-y-3 text-sm text-stone-300">
-            <Link href="/account" className="block hover:text-white">Profile</Link>
-            <Link href="/account/orders" className="block hover:text-white">Order History</Link>
-            <Link href="/account/help" className="block hover:text-white">Help</Link>
+            <Link to="/account" className="block hover:text-white">Profile</Link>
+            <Link to="/account/orders" className="block hover:text-white">Order History</Link>
+            <Link to="/account/help" className="block hover:text-white">Help</Link>
           </div>
         </div>
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brass">Legal</p>
           <div className="mt-4 space-y-3 text-sm text-stone-300">
-            <Link href="/legal/privacy" className="block hover:text-white">Privacy</Link>
-            <Link href="/legal/terms" className="block hover:text-white">Terms</Link>
-            <Link href="/legal/refund" className="block hover:text-white">Refund Policy</Link>
+            <Link to="/legal/privacy" className="block hover:text-white">Privacy</Link>
+            <Link to="/legal/terms" className="block hover:text-white">Terms</Link>
+            <Link to="/legal/refund" className="block hover:text-white">Refund Policy</Link>
           </div>
         </div>
       </div>

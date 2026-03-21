@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, useLocation } from "react-router-dom";
 
 import { branches } from "@/data/mock-data";
 import { useAppState } from "@/hooks/use-app-state";
@@ -16,14 +15,14 @@ const navItems = [
 ];
 
 export function SiteHeader() {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const { state, setBranch } = useAppState();
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/60 bg-linen/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-6">
         <div className="flex items-center gap-4">
-          <Link href="/" className="flex items-center gap-3">
+          <Link to="/" className="flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-lg font-bold text-white">
               OQ
             </div>
@@ -51,7 +50,7 @@ export function SiteHeader() {
             return (
               <Link
                 key={item.href}
-                href={item.href}
+                to={item.href}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                   active ? "bg-ink text-white" : "text-stone-600 hover:bg-white hover:text-ink"
                 }`}
@@ -61,7 +60,7 @@ export function SiteHeader() {
             );
           })}
           <Link
-            href="/cart"
+            to="/cart"
             className="rounded-full bg-brass px-5 py-2 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#a6793e]"
           >
             Cart

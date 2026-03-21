@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 import { useAppState } from "@/hooks/use-app-state";
 import { getInitials } from "@/lib/utils";
@@ -29,21 +29,21 @@ export function AccountOverview() {
         <div className="rounded-[2rem] border border-white/70 bg-white/90 p-6 shadow-soft">
           <p className="text-sm text-stone-500">Favorites</p>
           <p className="mt-2 font-serif text-4xl text-ink">{favoriteItems.length}</p>
-          <Link href="/account/favorites" className="mt-4 inline-flex text-sm font-medium text-stone-500">
+          <Link to="/account/favorites" className="mt-4 inline-flex text-sm font-medium text-stone-500">
             View saved dishes
           </Link>
         </div>
         <div className="rounded-[2rem] border border-white/70 bg-white/90 p-6 shadow-soft">
           <p className="text-sm text-stone-500">Orders</p>
           <p className="mt-2 font-serif text-4xl text-ink">{orderHistory.length}</p>
-          <Link href="/account/orders" className="mt-4 inline-flex text-sm font-medium text-stone-500">
+          <Link to="/account/orders" className="mt-4 inline-flex text-sm font-medium text-stone-500">
             View history
           </Link>
         </div>
         <div className="rounded-[2rem] border border-white/70 bg-white/90 p-6 shadow-soft">
           <p className="text-sm text-stone-500">Notifications</p>
           <p className="mt-2 font-serif text-4xl text-ink">{notifications.length}</p>
-          <Link href="/account/notifications" className="mt-4 inline-flex text-sm font-medium text-stone-500">
+          <Link to="/account/notifications" className="mt-4 inline-flex text-sm font-medium text-stone-500">
             Open inbox
           </Link>
         </div>
