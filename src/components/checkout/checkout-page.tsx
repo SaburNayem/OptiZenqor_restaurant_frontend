@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 import { useAppState } from "@/hooks/use-app-state";
@@ -10,7 +9,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { PageHero } from "@/components/shared/page-hero";
 
 export function CheckoutPage() {
-  const router = useRouter();
+  const navigate = useNavigate();
   const {
     cartDetails,
     totals,
@@ -130,13 +129,13 @@ export function CheckoutPage() {
             type="button"
             onClick={() => {
               const orderNumber = placeOrder();
-              router.push(`/order-success?orderNumber=${orderNumber}`);
+              navigate(`/order-success?orderNumber=${orderNumber}`);
             }}
             className="mt-6 w-full rounded-full bg-ink px-5 py-4 text-sm font-semibold text-white transition hover:-translate-y-0.5"
           >
             Place order
           </button>
-          <Link href="/cart" className="mt-4 inline-flex text-sm font-medium text-stone-500">
+          <Link to="/cart" className="mt-4 inline-flex text-sm font-medium text-stone-500">
             Return to cart
           </Link>
         </aside>

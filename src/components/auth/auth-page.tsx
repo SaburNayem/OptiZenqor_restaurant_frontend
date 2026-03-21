@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 export function AuthPage({
   title,
@@ -41,7 +41,7 @@ export function AuthPage({
       </form>
 
       {secondaryHref && secondaryLabel ? (
-        <Link href={secondaryHref} className="mt-6 inline-flex text-sm font-medium text-stone-500">
+        <Link to={secondaryHref} className="mt-6 inline-flex text-sm font-medium text-stone-500">
           {secondaryLabel}
         </Link>
       ) : null}

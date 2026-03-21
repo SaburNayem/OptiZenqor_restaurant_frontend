@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 import { useAppState } from "@/hooks/use-app-state";
 import { formatCurrency } from "@/lib/utils";
@@ -108,7 +108,7 @@ export function CartPage() {
               <span className="text-2xl font-semibold text-ink">{formatCurrency(totals.total)}</span>
             </div>
             <Link
-              href="/checkout"
+              to="/checkout"
               className="mt-6 inline-flex w-full justify-center rounded-full bg-ink px-5 py-4 text-sm font-semibold text-white transition hover:-translate-y-0.5"
             >
               Proceed to checkout

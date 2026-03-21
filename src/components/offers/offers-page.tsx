@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 import { offers } from "@/data/mock-data";
 import { PageHero } from "@/components/shared/page-hero";
@@ -35,7 +35,7 @@ export function OffersPage() {
               </div>
             ) : null}
             <Link
-              href="/menu"
+              to="/menu"
               className="mt-6 inline-flex rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5"
             >
               Order now

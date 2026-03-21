@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavLink } from "react-router-dom";
 
 const accountLinks = [
   { href: "/account", label: "Profile" },
@@ -17,13 +17,20 @@ export function AccountNav() {
       <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brass">Account</p>
       <div className="mt-5 space-y-2">
         {accountLinks.map((link) => (
-          <Link
+          <NavLink
             key={link.href}
-            href={link.href}
-            className="block rounded-[1.2rem] px-4 py-3 text-sm font-medium text-stone-600 transition hover:bg-sand hover:text-ink"
+            to={link.href}
+            className={({ isActive }) =>
+              `block rounded-[1.2rem] px-4 py-3 text-sm font-medium transition ${
+                isActive
+                  ? "bg-sand text-ink"
+                  : "text-stone-600 hover:bg-sand hover:text-ink"
+              }`
+            }
+            end={link.href === "/account"}
           >
             {link.label}
-          </Link>
+          </NavLink>
         ))}
       </div>
     </aside>
